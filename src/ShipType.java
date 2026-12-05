@@ -8,5 +8,5 @@ public enum ShipType {
     ShipType(int shipSize) {
         this.shipSize = shipSize;
     }
-    public int getShipSize() {return shipSize;}
+    public int getSize() {return shipSize;}
 }

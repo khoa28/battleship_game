@@ -27,6 +27,22 @@ public class Fleet {
         ships.remove(ship);
     }
 
+    /** True if `candidate` can take the place of `old` (same type, in bounds, no overlap with the other ships). */
+    public boolean canReplace(Ship old, Ship candidate) {
+        if (!ships.contains(old) || old.getType() != candidate.getType()) return false;
+        for (Coordinate c : candidate.getCoordinates()) {
+            if (!isInBounds(c)) return false;
+            for (Ship s : ships) if (s != old && s.isOccupied(c)) return false;
+        }
+        return true;
+    }
+
+    public boolean replaceShip(Ship old, Ship candidate) {
+        if (!canReplace(old, candidate)) return false;
+        ships.set(ships.indexOf(old), candidate);
+        return true;
+    }
+
     public boolean isAllShipsPlaced() {
         return ships.size() == ShipType.values().length;
     }
