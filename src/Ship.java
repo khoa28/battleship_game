@@ -1,5 +1,4 @@
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 public class Ship {
@@ -8,18 +7,37 @@ public class Ship {
     private final Orientation orientation;
     private final Set<Coordinate> hits = new HashSet<>();
 
-    public Ship(ShipType type, List<Coordinate> coordinates, Orientation orientation) {
-        Set<Coordinate> unique = Set.copyOf(coordinates);
-        if (unique.size() != type.getShipSize() || coordinates.size() != unique.size()) {
-            throw new IllegalArgumentException("Ship " + type + " needs exactly " + type.getShipSize() + " distinct coordinates");
-        }
+    private Ship(ShipType type, Set<Coordinate> coordinates, Orientation orientation) {
         this.type = type;
-        this.coordinates = unique;
+        this.coordinates = coordinates;
         this.orientation = orientation;
     }
 
+    /** The only way to create a ship: coordinates are always a straight line that matches the orientation. */
+    public static Ship at(ShipType type, Coordinate origin, Orientation orientation) {
+        Set<Coordinate> cells = new HashSet<>();
+        for (int i = 0; i < type.getSize(); i++) {
+            cells.add(orientation == Orientation.HORIZONTAL
+                    ? new Coordinate(origin.getRow(), origin.getColumn() + i)
+                    : new Coordinate(origin.getRow() + i, origin.getColumn()));
+        }
+        return new Ship(type, Set.copyOf(cells), orientation);
+    }
+
     public ShipType getType() {return type;}
+    public Orientation getOrientation() {return orientation;}
     public Set<Coordinate> getCoordinates() {return coordinates;}
+
+    /** Top-left cell of the ship (smallest row, smallest column). */
+    public Coordinate getOrigin() {
+        int minRow = Integer.MAX_VALUE;
+        int minColumn = Integer.MAX_VALUE;
+        for (Coordinate c : coordinates) {
+            minRow = Math.min(minRow, c.getRow());
+            minColumn = Math.min(minColumn, c.getColumn());
+        }
+        return new Coordinate(minRow, minColumn);
+    }
 
     public boolean isOccupied(Coordinate c) {
         return coordinates.contains(c);
