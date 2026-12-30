@@ -4,7 +4,7 @@ import java.awt.*;
 public class GuideScreen extends JPanel {
     public GuideScreen(CardLayout cards, JPanel root) {
         setLayout(null);
-        setBackground(new Color(0, 25, 70));
+        setBackground(new Color(0, 20, 90));
 
         JLabel text = new JLabel("<html><div style='width:800px'>"
                 + "<h1>HOW TO PLAY</h1>"

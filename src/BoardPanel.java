@@ -6,9 +6,9 @@ import java.util.Map;
 public class BoardPanel extends GridPanel {
     private static final Color VALID = new Color(0, 200, 0, 110);
     private static final Color INVALID = new Color(220, 0, 0, 110);
-    private static final Color HIT_COLOR = new Color(220, 30, 30, 185);
     private static final Color SUNK_OUTLINE = new Color(255, 215, 0, 220);
-    private static final Color MISS_COLOR = new Color(220, 240, 255, 210);
+    private static final Color HIT_COLOR = new Color(235, 108, 62, 235); 
+    private static final Color MISS_DOT_COLOR = new Color(220, 245, 255);
 
     private final Board board;
     private final boolean showShips;                 // false for the enemy board (except sunk ships)
@@ -90,29 +90,32 @@ public class BoardPanel extends GridPanel {
     }
 
     private void drawAttackMarks(Graphics2D g) {
-        int size = GameConfig.CELL_SIZE;
+    int size = GameConfig.CELL_SIZE;
 
-        // Miss marks: white/ice dot
-        g.setColor(MISS_COLOR);
-        for (Coordinate c : board.getMissCells()) {
-            int x = c.getColumn() * size;
-            int y = c.getRow() * size;
-            int r = 12;
-            g.fillOval(x + (size - r) / 2, y + (size - r) / 2, r, r);
-        }
+    int r = Math.max(8, size / 4);
+    for (Coordinate c : board.getMissCells()) {
+        int x = c.getColumn() * size;
+        int y = c.getRow() * size;
 
-        // Hit marks: red fill + white X (per specification: HIT cell displays red)
-        for (Coordinate c : board.getHitCells()) {
-            int x = c.getColumn() * size;
-            int y = c.getRow() * size;
-            g.setColor(HIT_COLOR);
-            g.fillRect(x + 2, y + 2, size - 4, size - 4);
-            g.setColor(Color.WHITE);
-            g.setStroke(new BasicStroke(3));
-            g.drawLine(x + 9, y + 9, x + size - 9, y + size - 9);
-            g.drawLine(x + size - 9, y + 9, x + 9, y + size - 9);
-        }
+        g.setColor(MISS_DOT_COLOR);
+        g.fillOval(x + (size - r) / 2, y + (size - r) / 2, r, r);
     }
+
+    int pad = Math.max(8, size / 4);
+    g.setStroke(new BasicStroke(Math.max(2.5f, size / 14f),
+            BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+    for (Coordinate c : board.getHitCells()) {
+        int x = c.getColumn() * size;
+        int y = c.getRow() * size;
+
+        g.setColor(HIT_COLOR);
+        g.fillRoundRect(x + 2, y + 2, size - 4, size - 4, 8, 8);
+
+        g.setColor(Color.WHITE);
+        g.drawLine(x + pad, y + pad, x + size - pad, y + size - pad);
+        g.drawLine(x + size - pad, y + pad, x + pad, y + size - pad);
+    }
+}
 
     private void drawSunkOutline(Graphics2D g, Ship ship) {
         int size = GameConfig.CELL_SIZE;

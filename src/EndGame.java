@@ -2,7 +2,8 @@ import javax.swing.*;
 import java.awt.*;
 
 public class EndGame extends JPanel {
-    private final Image loserBackground = UI.image("Loser.png");
+    private final Image LoserBackground = UI.image("Loser.png");
+    private final Image WinnerBackground = UI.image("Win.png");
     private final JLabel title = new JLabel("GAME OVER", SwingConstants.CENTER);
     private boolean playerWon = false;
 
@@ -37,10 +38,9 @@ public class EndGame extends JPanel {
         if (playerWon) {
             title.setText("YOU WIN!");
             title.setForeground(new Color(255, 215, 0));
-            setBackground(new Color(0, 45, 95));
         } else {
             title.setText("GAME OVER");
-            title.setForeground(Color.RED);
+            title.setForeground(new Color(255, 215, 0));
         }
         repaint();
     }
@@ -49,10 +49,9 @@ public class EndGame extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         if (!playerWon) {
-            UI.drawCover(g, loserBackground, this);
+            UI.drawCover(g, LoserBackground, this);
         } else {
-            g.setColor(new Color(0, 45, 95));
-            g.fillRect(0, 0, getWidth(), getHeight());
+            UI.drawCover(g, WinnerBackground, this);
         }
     }
 }
