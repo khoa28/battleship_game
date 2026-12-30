@@ -10,7 +10,7 @@ public class Board {
     private final int size;
     private final Fleet fleet;
 
-    // DSA: dùng HashSet cho attacked, hit, and missed cells - O(1)
+    // DSA: use HashSet cho attacked, hit, and missed cells - O(1)
     private final Set<Coordinate> attackedCells = new HashSet<>();
     private final Set<Coordinate> hitCells = new HashSet<>();
     private final Set<Coordinate> missCells = new HashSet<>();

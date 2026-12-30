@@ -10,10 +10,10 @@ public class StartMenu extends JPanel {
         JLabel name = new JLabel(new ImageIcon(UI.image("battle.png")));
         name.setBounds(250, 100, 1100, 263);
 
-        JButton start = UI.button("START", 500, 400, null);
+        JButton start = UI.button("START", 500, 400, Color.ORANGE);
         start.addActionListener(e -> cards.show(root, "GAME"));
 
-        JButton guides = UI.button("GUIDES", 500, 500, null);
+        JButton guides = UI.button("GUIDES", 500, 500, Color.ORANGE);
         guides.addActionListener(e -> cards.show(root, "GUIDE"));
 
         add(start);
