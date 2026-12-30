@@ -12,10 +12,14 @@ public class Main {
             JPanel root = new JPanel(cards);
             root.setPreferredSize(new Dimension(1300, 720));
 
+            GameScreen gameScreen = new GameScreen(cards, root);
+            EndGame endGame = new EndGame(cards, root, gameScreen::resetGame);
+            gameScreen.setEndGame(endGame);
+
             root.add(new StartMenu(cards, root), "MENU");
-            root.add(new GameScreen(cards, root), "GAME");
+            root.add(gameScreen, "GAME");
             root.add(new GuideScreen(cards, root), "GUIDE");
-            root.add(new EndGame(cards, root), "END");
+            root.add(endGame, "END");
 
             frame.setContentPane(root);
             frame.pack();

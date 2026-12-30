@@ -1,3 +1,4 @@
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -27,6 +28,13 @@ public class Ship {
     public ShipType getType() {return type;}
     public Orientation getOrientation() {return orientation;}
     public Set<Coordinate> getCoordinates() {return coordinates;}
+    public Set<Coordinate> getHits() {return Collections.unmodifiableSet(hits);}
+
+    public ShipStatus getStatus() {
+        if (hits.isEmpty()) return ShipStatus.ALIVE;
+        if (hits.size() >= coordinates.size()) return ShipStatus.SUNK;
+        return ShipStatus.PARTIALLY_HIT;
+    }
 
     /** Top-left cell of the ship (smallest row, smallest column). */
     public Coordinate getOrigin() {

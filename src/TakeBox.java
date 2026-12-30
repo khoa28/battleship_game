@@ -44,6 +44,17 @@ public class TakeBox extends GridPanel {
         repaint();
     }
 
+    public void clearAll() {
+        available.clear();
+        repaint();
+    }
+
+    public void resetAll() {
+        available.clear();
+        available.addAll(EnumSet.allOf(ShipType.class));
+        repaint();
+    }
+
     /** Which ship is under this pixel? Null when none (use it to pick a ship up). */
     public ShipType typeAt(int px, int py) {
         Coordinate cell = cellAt(px, py);
