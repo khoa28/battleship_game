@@ -35,9 +35,9 @@ public class GameScreen extends JPanel {
     private JPanel playerCard;
     private JPanel enemyCard;
 
-    private final JButton randomBtn = new JButton("Random");
-    private final JButton undoBtn = new JButton("Undo");
-    private final JButton readyBtn = new JButton("Ready");
+    private final JButton randomBtn = UI.secondaryButton("Random", 0, 0, 140, 48, 19);
+    private final JButton undoBtn = UI.secondaryButton("Undo", 0, 0, 140, 48, 19);
+    private final JButton readyBtn = UI.primaryButton("Ready", 0, 0, 200, 56, 26);
     private final JLabel turnBadge = new JLabel("", SwingConstants.CENTER);
 
     private final CardLayout cards;
@@ -193,8 +193,6 @@ public class GameScreen extends JPanel {
     }
 
     private void setupControls() {
-        Font btnFont = new Font("Times New Roman", Font.BOLD, 19);
-
         // Random & Undo centered on the left of TakeBox
         int leftSpace = TAKE_X - PLAYER_X;
         int btnW = 140;
@@ -204,9 +202,6 @@ public class GameScreen extends JPanel {
         int btnY = TAKE_Y + (TAKE_H - btnH) / 2;
 
         randomBtn.setBounds(leftStart, btnY, btnW, btnH);
-        randomBtn.setFont(btnFont);
-        randomBtn.setBackground(new Color(220, 235, 255));
-        randomBtn.setFocusPainted(false);
         randomBtn.addActionListener(e -> {
             if (controller.getState() != GameState.PLACING_SHIP) return;
             controller.randomizePlayerFleet();
@@ -217,9 +212,6 @@ public class GameScreen extends JPanel {
         });
 
         undoBtn.setBounds(leftStart + btnW + btnGap, btnY, btnW, btnH);
-        undoBtn.setFont(btnFont);
-        undoBtn.setBackground(new Color(255, 210, 160));
-        undoBtn.setFocusPainted(false);
         undoBtn.addActionListener(e -> {
             Ship removed = controller.undoLastPlacement();
             if (removed != null) {
@@ -241,9 +233,6 @@ public class GameScreen extends JPanel {
                 readyW,
                 readyH
         );
-        readyBtn.setFont(new Font("Times New Roman", Font.BOLD, 26));
-        readyBtn.setBackground(Color.ORANGE);
-        readyBtn.setFocusPainted(false);
         readyBtn.addActionListener(e -> {
             if (controller.startGame()) {
                 selectedShipType = null;

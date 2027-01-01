@@ -16,13 +16,13 @@ public class EndGame extends JPanel {
         title.setOpaque(true);
         title.setBounds(290, 110, 720, 220);
 
-        JButton again = UI.button("Play Again", 500, 400, Color.ORANGE);
+        JButton again = UI.primaryButton("Play Again", 490, 400, 320, 74, 30);
         again.addActionListener(e -> {
             if (onPlayAgain != null) onPlayAgain.run();
             cards.show(root, "GAME");
         });
 
-        JButton menu = UI.button("Back to Menu", 500, 500, Color.ORANGE);
+        JButton menu = UI.secondaryButton("Back to Menu", 490, 500, 320, 74, 30);
         menu.addActionListener(e -> {
             if (onPlayAgain != null) onPlayAgain.run();
             cards.show(root, "MENU");
