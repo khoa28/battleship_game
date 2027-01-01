@@ -42,7 +42,7 @@ public class GuideScreen extends JPanel {
         text.setHorizontalAlignment(SwingConstants.CENTER);
         text.setFont(new Font("Times New Roman", Font.PLAIN, 21));
 
-        back = UI.button("BACK", 500, 590, Color.ORANGE);
+        back = UI.primaryButton("BACK", 500, 590, 300, 74, 30);
         back.addActionListener(e -> cards.show(root, "MENU"));
 
         add(text);
